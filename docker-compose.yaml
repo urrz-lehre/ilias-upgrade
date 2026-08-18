@@ -1,12 +1,12 @@
 services:
 
   ilias:
-    image: container.gitlab.uni-regensburg.de/epruefung/sheriff:${ILIAS_TAG}
+    image: ${ILIAS_IMAGE}
     environment:
       # CONFIG_FILE: "/config.json"
-      # DEVELOPMENT: "1"
+      DEVELOPMENT: "1"
     volumes:
-      # - ./conf/ilias.json:/config.json:ro
+      #- ./conf/ilias.json:/config.json:ro
       - ./data/ilias:/var/www/
       - ./mnt/ilias:/mnt/tmp
     ports:
@@ -23,6 +23,6 @@ services:
       # MARIADB_DATABASE: ilias
       MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "true"
     volumes:
-      # - ./conf/mariadb.cnf:/etc/mysql/conf.d/00-custom.cnf:ro
+      - ./conf/mariadb.cnf:/etc/mysql/conf.d/00-custom.cnf:ro
       - ./data/mariadb:/var/lib/mysql
       - ./mnt/mariadb:/mnt/tmp
